@@ -100,10 +100,10 @@ O projeto utiliza arquitetura baseada em NgModules, com separação entre págin
 
 ## Instalação e execução
 
-Clone o repositório utilizando a branch `dev`, que contém o código-fonte completo:
+Clone o repositório utilizando a branch `main`, que contém o código-fonte completo:
 
 ```bash
-git clone -b dev https://github.com/matheush0782/pokeapi-ionic.git
+git clone https://github.com/matheush0782/pokeapi-ionic.git
 ```
 
 Entre na pasta do projeto:
