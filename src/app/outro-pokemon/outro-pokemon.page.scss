@@ -1,0 +1,59 @@
+.container {
+  padding: 16px;
+}
+
+.pokemon-card {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.pokemon-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
+  margin-bottom: 16px;
+}
+
+.pokemon-image {
+  max-width: 200px;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.3s ease-in;
+}
+
+.no-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+.pokemon-info {
+  margin-top: 16px;
+}
+
+.bottom-buttons {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  padding: 0 16px;
+  z-index: 10;
+}
+
+ion-card-header {
+  text-align: center;
+}
+
+ion-card-title {
+  font-size: 2rem;
+  text-transform: capitalize;
+}
+
+ion-card-subtitle {
+  text-transform: capitalize;
+}

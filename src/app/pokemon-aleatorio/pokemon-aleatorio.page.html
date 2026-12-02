@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Pokémon Aleatório</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]>
+  <ion-header collapse="collapse">
+    <ion-toolbar>
+      <ion-title size="small">Pokémon Aleatório</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <!-- Loading State -->
+    <ion-card *ngIf="isLoading" class="pokemon-card">
+      <ion-card-content align="center">
+        <ion-skeleton-text animated>
+          <div style="width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 16px;"></div>
+          <ion-skeleton-text animated segments="4"></ion-skeleton-text>
+        </ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Error State -->
+    <ion-card *ngIf="error && !isLoading" class="pokemon-card error-card">
+      <ion-card-content align="center">
+        <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
+        <h2>{{ error }}</h2>
+        <ion-button (click)="loadRandomPokemon()" color="primary">
+          Tentar Novamente
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Pokemon Data -->
+    <ion-card *ngIf="pokemon && !isLoading && !error" class="pokemon-card">
+      <ion-card-header>
+        <ion-card-title>{{ pokemon?.name }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="pokemon-image-container">
+          <img *ngIf="pokemon?.sprites?.front_default" 
+               [src]="pokemon.sprites.front_default" 
+               [alt]="pokemon.name"
+               class="pokemon-image"
+               onLoad="this.style.opacity='1'">
+          <div *ngIf="!pokemon?.sprites?.front_default" class="no-image">
+            <ion-icon name="image-outline" size="large"></ion-icon>
+          </div>
+        </div>
+
+        <div class="pokemon-info">
+          <ion-item>
+            <ion-label>
+              <strong>Peso:</strong> {{ pokemon?.weight }} kg
+            </ion-label>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="bottom-buttons">
+    <ion-button expand="block" fill="outline" (click)="loadRandomPokemon()" [disabled]="isLoading">
+      <ion-icon name="refresh" slot="start"></ion-icon>
+      Buscar Pokémon
+    </ion-button>
+  </div>
+</ion-content>
